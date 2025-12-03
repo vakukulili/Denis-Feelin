@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Денис Филин | Эксперт по недвижимости</title>
+    <meta name="description" content="Недвижимость без стресса. Более 20 лет опыта решения сложных задач.">
+    
+    <style>
+        /* 
+           ========================================
+           CSS VARIABLES (Easy Customization)
+           ========================================
+        */
+        :root {
+            /* Palette based on the reference image (Navy -> Violet -> Teal) */
+            --bg-gradient-start: #10182e; /* Dark Navy */
+            --bg-gradient-mid: #5b3a8c;   /* Soft Violet */
+            --bg-gradient-end: #00796b;   /* Deep Teal */
+            
+            /* Text Colors */
+            --text-primary: #ffffff;
+            --text-secondary: #e2e8f0;
+            --text-muted: #cbd5e1;
+            
+            /* Glassmorphism Styles */
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-blur: 20px;
+            
+            /* Button Styles */
+            --btn-bg: #ffffff;
+            --btn-text: #10182e;
+            --btn-hover: #f1f5f9;
+            
+            /* Spacing & Layout */
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 8px;
+            --spacing-container: 24px;
+            
+            /* Font (System fonts for performance and native feel) */
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* 
+           ========================================
+           RESET & BASE STYLES
+           ========================================
+        */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(160deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 45%, var(--bg-gradient-end) 100%);
+            background-attachment: fixed; /* Keeps gradient consistent on scroll */
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 
+           ========================================
+           LAYOUT CONTAINER
+           ========================================
+        */
+        .container {
+            width: 100%;
+            max-width: 600px; /* Constrained width for that "app-like" aesthetic */
+            padding: 40px var(--spacing-container);
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* 
+           ========================================
+           HEADER & HERO SECTION
+           ========================================
+        */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-frame {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto 24px auto;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            /* Aspect ratio placeholder to prevent layout shift */
+            aspect-ratio: 3 / 2; 
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures container is filled */
+            display: block;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .personal-note {
+            font-size: 14px;
+            font-style: italic;
+            color: var(--text-muted);
+            opacity: 0.8;
+            margin-bottom: 24px;
+        }
+
+        /* 
+           ========================================
+           FEATURES GRID (Glassmorphism)
+           ========================================
+        */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .card-number {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .card-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Full width card for the main value prop */
+        .card-full {
+            grid-column: span 2;
+            text-align: left;
+            align-items: flex-start;
+        }
+
+        .card-full .card-text {
+            text-transform: none;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .card-full h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        /* 
+           ========================================
+           CTA BUTTON
+           ========================================
+        */
+        .cta-container {
+            margin-top: 16px;
+            position: sticky;
+            bottom: 30px;
+            z-index: 100;
+        }
+
+        .btn-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            padding: 18px 32px;
+            border-radius: 50px; /* Pill shape */
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--btn-hover);
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-icon {
+            margin-right: 12px;
+            width: 24px;
+            height: 24px;
+            fill: #229ED9; /* Telegram Brand Color for the icon */
+        }
+
+        /* 
+           ========================================
+           FOOTER
+           ========================================
+        */
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        /* 
+           ========================================
+           RESPONSIVE ADJUSTMENTS
+           ========================================
+        */
+        @media (max-width: 480px) {
+            h1 { font-size: 24px; }
+            .container { padding: 20px; }
+            .btn-primary { padding: 16px 24px; font-size: 16px; }
+            .features-grid { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- HEADER / HERO SECTION -->
+        <header>
+            <div class="avatar-frame">
+                <!-- 
+                   IMPORTANT: 
+                   Ensure the file "Денис филин.jpg" is in the same folder as this HTML file.
+                   No editing has been applied to the image data itself.
+                -->
+                <img src="Денис филин.jpg" alt="Денис Филин - Эксперт по недвижимости">
+            </div>
+
+            <!-- EDITABLE: Main Headline -->
+            <h1>Недвижимость без стресса. 20+ лет решаю задачи любой сложности</h1>
+            
+            <!-- EDITABLE: Personal "Vibe" Text -->
+            <p class="personal-note">
+                «Я время проводить интересно стараюсь — друзья говорят, получается»
+            </p>
+
+            <!-- EDITABLE: Sub-headline / Intro -->
+            <p class="subtitle">
+                Любой вопрос по недвижимости — от поиска до сложного юридического сопровождения. Моя цель: чтобы вы чувствовали себя спокойно и уверенно на каждом этапе сделки.
+            </p>
+        </header>
+
+        <!-- FEATURES / VALUE PROPOSITION -->
+        <section class="features-grid">
+            
+            <!-- Feature 1 -->
+            <article class="card">
+                <!-- EDITABLE: Number/Stat -->
+                <div class="card-number">20+</div>
+                <!-- EDITABLE: Description -->
+                <div class="card-text">Лет опыта</div>
+            </article>
+
+            <!-- Feature 2 -->
+            <article class="card">
+                <!-- EDITABLE: Number/Stat -->
+                <div class="card-number">100%</div>
+                <!-- EDITABLE: Description -->
+                <div class="card-text">Внимание к деталям</div>
+            </article>
+
+            <!-- Feature 3: Long Form -->
+            <article class="card card-full">
+                <!-- EDITABLE: Title -->
+                <h3>Сложные случаи — это норма</h3>
+                <!-- EDITABLE: Text -->
+                <p class="card-text">
+                    Берусь за задачи любой сложности. Нестандартные, запутанные, «нерабочие» случаи решаем как стандартные. Безопасность и юридическая чистота гарантированы.
+                </p>
+            </article>
+
+            <!-- Feature 4: Long Form -->
+            <article class="card card-full">
+                <!-- EDITABLE: Title -->
+                <h3>Экспертный блог</h3>
+                <!-- EDITABLE: Text -->
+                <p class="card-text">
+                    Честно рассказываю об изнанке рынка, даю инсайды и делюсь наблюдениями в своем канале.
+                </p>
+            </article>
+
+        </section>
+
+        <!-- CTA BUTTON SECTION -->
+        <div class="cta-container">
+            <a href="https://t.me/Filinsbestlife" class="btn-primary" target="_blank" rel="noopener noreferrer">
+                <!-- SVG Icon for Telegram -->
+                <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.44-.751-.244-1.349-.374-1.297-.789.027-.216.324-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.119.098.152.228.166.319.016.101.018.291.013.339z"/>
+                </svg>
+                Перейти в Telegram
+            </a>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            © 2025 Денис Филин. Все права защищены.
+        </footer>
+
+    </div>
+
+</body>
+</html>
